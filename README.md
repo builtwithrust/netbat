@@ -89,6 +89,12 @@ Produces `dist/netbat.exe` (no installer).
 - **Country flags:** [flag-icons](https://github.com/lipis/flag-icons) (MIT), 4x3 SVG set in `tauri-app/ui/flags/`.
 - **MAC vendors:** the IEEE MA-L (OUI) registry, in `core/src/data/oui_ieee.tsv`.
 
+## Releases
+
+Download the newest from [Releases](https://github.com/builtwithrust/netbat/releases/latest): unpack the zip into a folder of its own and start `netbat.exe`.
+
+Releases are made by the workflow in `.github/workflows/build.yml`, not by hand: it runs the tests, builds the exe, zips and signs it (`scripts/package.py`), and publishes it when the version in `Cargo.toml` has no release yet.
+
 ## License
 
 MIT

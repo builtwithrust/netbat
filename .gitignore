@@ -12,3 +12,9 @@
 *.log
 .DS_Store
 Thumbs.db
+
+# What the release is packed from
+/dist/
+
+# Python
+__pycache__/
