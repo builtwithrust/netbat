@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NetBat</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="updates.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Frameless Titlebar -->
+    <header class="titlebar">
+      <div class="brand" data-tauri-drag-region>
+        <img src="logo.png" alt="" width="20" height="20" data-tauri-drag-region />
+        <span class="brand-title" data-tauri-drag-region>NetBat</span>
+        <span class="mock-pill" id="modePill" title="Interactive UI Design Mockup">MOCK</span>
+      </div>
+      <div class="titlebar-drag" data-tauri-drag-region></div>
+      <div class="titlebar-actions">
+        <div class="scanner-pill" id="scannerPill" title="Scanner engine state">
+          <span class="dot dot-ok" id="scannerDot"></span>
+          <span id="scannerPillText">Ready · 192.168.1.0/24</span>
+        </div>
+        <button id="toggleTheme" class="icon-btn theme-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M13.5 9.1A5.8 5.8 0 0 1 6.9 2.5 5.9 5.9 0 1 0 13.5 9.1Z"/>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M8 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM8 1.2c.4 0 .7.3.7.7v1.2a.7.7 0 1 1-1.4 0V1.9c0-.4.3-.7.7-.7Zm0 11c.4 0 .7.3.7.7v1.2a.7.7 0 1 1-1.4 0v-1.2c0-.4.3-.7.7-.7ZM1.9 7.3h1.2a.7.7 0 1 1 0 1.4H1.9a.7.7 0 1 1 0-1.4Zm11 0h1.2a.7.7 0 1 1 0 1.4h-1.2a.7.7 0 1 1 0-1.4ZM3.4 3.4a.7.7 0 0 1 1 0l.8.8a.7.7 0 1 1-1 1l-.8-.8a.7.7 0 0 1 0-1Zm7.4 7.4a.7.7 0 0 1 1 0l.8.8a.7.7 0 1 1-1 1l-.8-.8a.7.7 0 0 1 0-1ZM12.6 3.4a.7.7 0 0 1 0 1l-.8.8a.7.7 0 1 1-1-1l.8-.8a.7.7 0 0 1 1 0ZM4.2 11.6a.7.7 0 0 1 0 1l-.8.8a.7.7 0 1 1-1-1l.8-.8a.7.7 0 0 1 1 0Z"/>
+          </svg>
+        </button>
+        <button id="openSettings" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2 1.7"/>
+            <circle cx="8" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </button>
+        <button id="openHelp" class="icon-btn" type="button" title="Help" aria-label="Help">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M6.2 6.3a1.9 1.9 0 1 1 2.6 1.75c-.5.22-.8.66-.8 1.2v.35" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8" cy="11.6" r="0.9" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="openAbout" class="icon-btn" type="button" title="About" aria-label="About">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="8" cy="4.9" r="0.9" fill="currentColor"/>
+            <path d="M8 7.4v4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="winMin" class="caption-btn" type="button" title="Minimize">─</button>
+        <button id="winMax" class="caption-btn" type="button" title="Maximize">□</button>
+        <button id="winClose" class="caption-btn caption-btn-close" type="button" title="Close">✕</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Navigation Rail (68px) -->
+      <nav class="nav-rail" aria-label="Primary">
+        <button class="nav-item active" data-view="scanner" title="IP &amp; Subnet Scanner">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M10 2a8 8 0 1 0 8 8h-1.8a6.2 6.2 0 1 1-6.2-6.2V2Zm0 3.2A4.8 4.8 0 1 0 14.8 10H13a3 3 0 1 1-3-3V5.2Zm0 3.3a1.5 1.5 0 1 0 1.06.44l3.7-3.7-1.2-1.2-3.7 3.7A1.5 1.5 0 0 0 10 8.5Z"/>
+          </svg>
+          <span>Scanner</span>
+          <span class="nav-badge nav-badge-ok" id="navAliveBadge">12</span>
+        </button>
+        <button class="nav-item" data-view="mtr" title="MTR: live route monitor with per-hop loss and latency">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M3 16h2V9H3v7Zm4 0h2V5H7v11Zm4 0h2V8h-2v8Zm4 0h2V3h-2v13Z"/>
+          </svg>
+          <span>MTR</span>
+        </button>
+        <button class="nav-item" data-view="ping" title="Ping: live ICMP latency graph for one or more hosts">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M2 14.5 6 9l3 3 4-6 5 8.5h-2.3L14 8.9l-3.6 5.3-3-3L4.4 14.5H2Z"/>
+          </svg>
+          <span>Ping</span>
+        </button>
+        <button class="nav-item" data-view="tcpview" title="Sockets: live listening ports, active connections &amp; process control">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm2 0v3h10V5H5Zm-2 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Zm2 0v3h10v-3H5Zm1.5-5.5h2v1h-2v-1Zm0 7h2v1h-2v-1Z"/>
+          </svg>
+          <span>Sockets</span>
+          <span class="nav-badge nav-badge-muted" id="navTcpViewBadge" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" data-view="ports" title="Deep Port Scanner">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M3 4h14v3H3V4Zm2 5h10v3H5V9Zm2 5h6v3H7v-3Z"/>
+          </svg>
+          <span>Ports</span>
+        </button>
+        <button class="nav-item" data-view="favorites" title="Saved Favorites &amp; Wake-on-LAN">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="m10 2.3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.6l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8L10 2.3Z"/>
+          </svg>
+          <span>Favorites</span>
+          <span class="nav-badge nav-badge-muted" id="navFavBadge">5</span>
+        </button>
+        <button class="nav-item" data-view="history" title="Scan History &amp; Network Diff">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M10 3a7 7 0 1 1-6.3 10h2a5.2 5.2 0 1 0 .5-5.6L8 9.2H3.2V4.4L5 6.2A7 7 0 0 1 10 3Zm-.8 3.5h1.6v3.7l2.6 1.5-.8 1.4-3.4-2V6.5Z"/>
+          </svg>
+          <span>History</span>
+          <span class="nav-badge nav-badge-warn" id="navDiffBadge">3</span>
+        </button>
+        <button class="nav-item" data-view="tools" title="Calculators, network info, diagnostics, Wake-on-LAN and OUI lookup">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M14.7 3.3a3.8 3.8 0 0 0-4.9 4.9L3.5 14.5a1.4 1.4 0 1 0 2 2l6.3-6.3a3.8 3.8 0 0 0 4.9-4.9l-2.2 2.2-2-2 2.2-2.2Z"/>
+          </svg>
+          <span>Tools</span>
+        </button>
+        <div class="nav-spacer"></div>
+        <div class="nav-footer">
+          <span id="adminChip" class="admin-chip hidden" title="NetBat is running with Administrator privileges">Admin</span>
+        </div>
+      </nav>
+
+      <!-- Main Area -->
+      <main class="main-area">
+        <!-- ==================== VIEW 1: IP SCANNER ==================== -->
+        <section id="view-scanner" class="view active">
+          <!-- Target Scan Bar -->
+          <div class="scan-bar panel">
+            <div class="scan-adapters-row">
+              <span class="scan-adapters-label">Interfaces</span>
+              <div id="adapterChips" class="adapter-chips" title="Auto-detected local network interfaces. Click to add/remove a range from the scan."></div>
+              <button id="btnAdaptersAll" class="btn-ghost-sm" type="button">All</button>
+            </div>
+            <div class="scan-bar-row">
+              <div class="scan-field scan-target">
+                <label for="targetInput">IP Range / CIDR / Hosts</label>
+                <input id="targetInput" class="mono" type="text" value="192.168.1.0/24" placeholder="e.g. 192.168.1.0/24, 10.0.0.1-50, server.local" spellcheck="false" />
+              </div>
+              <div class="scan-field scan-profile">
+                <label for="profileSelect">Profile</label>
+                <select id="profileSelect">
+                  <option value="fast">Fast Discovery (ARP + ICMP)</option>
+                  <option value="standard" selected>Standard LAN (Top 15 Ports)</option>
+                  <option value="full">Full Audit (Top 100 + Banners + Shares)</option>
+                </select>
+              </div>
+              <div class="scan-actions">
+                <button id="btnStartScan" class="btn-primary" type="button">▶ Scan</button>
+                <button id="btnStopScan" class="btn-danger hidden" type="button">■ Stop</button>
+                <button id="btnClearScan" class="btn-ghost" type="button" title="Clear results">Clear</button>
+              </div>
+            </div>
+            <div class="scan-progress-wrap">
+              <div class="scan-progress-track">
+                <div class="scan-progress-fill" id="scanProgressFill" style="width: 100%;"></div>
+              </div>
+              <span class="scan-progress-label mono" id="scanProgressText">254 / 254 (100%)</span>
+            </div>
+          </div>
+
+          <!-- KPI Strip (4 cards) -->
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-label">Hosts Discovered</div>
+              <div class="kpi-value" id="kpiAlive">12</div>
+              <div class="kpi-sub"><span class="txt-ok" id="kpiAliveSub">12 Alive</span> · <span class="txt-warn" id="kpiWarnSub">1 Slow</span> · <span class="txt-off" id="kpiDeadSub">242 Dead</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Open Ports Found</div>
+              <div class="kpi-value" id="kpiPorts">42</div>
+              <div class="kpi-sub" id="kpiPortsSub">Across 11 responding hosts</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Services &amp; Shares</div>
+              <div class="kpi-value" id="kpiServices">19</div>
+              <div class="kpi-sub" id="kpiServicesSub">8 HTTP/S · 4 SMB · 5 SSH · 2 RDP</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Scan Performance</div>
+              <div class="kpi-value" id="kpiSpeed">2.8s</div>
+              <div class="kpi-sub" id="kpiSpeedSub">90 hosts/s · 64 threads · ARP+ICMP</div>
+            </div>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="toolbar">
+            <input id="hostSearch" class="search-input" type="search" placeholder="Filter by IP, hostname, MAC, vendor, port, banner, share..." />
+            <label>Show</label>
+            <select id="statusFilter">
+              <option value="alive" selected>Alive only</option>
+              <option value="all">All (incl. Dead)</option>
+              <option value="favorites">Favorites only</option>
+              <option value="new">New since last scan</option>
+            </select>
+            <label>Service</label>
+            <select id="serviceFilter">
+              <option value="all">Any service</option>
+              <option value="http">HTTP / HTTPS</option>
+              <option value="smb">SMB / Shares</option>
+              <option value="ssh">SSH</option>
+              <option value="rdp">RDP</option>
+              <option value="snmp">SNMP</option>
+            </select>
+            <label>Layout</label>
+            <select id="layoutMode">
+              <option value="split" selected>Table + Inspector</option>
+              <option value="tiles">Tiles</option>
+            </select>
+            <div class="spacer"></div>
+            <button id="btnOpenExport" class="btn-ghost" type="button">⬇ Export</button>
+          </div>
+
+          <!-- Split Layout: Left Hosts Table + Draggable Splitter + Right Host Inspector -->
+          <div id="splitLayout" class="split-layout">
+            <div class="panel hosts-pane" id="hostsPane">
+              <div class="panel-head">
+                <span class="panel-title">Discovered Hosts</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button id="btnToggleExpandAll" class="btn-ghost-sm" type="button" title="Expand or collapse all hosts with HTTP/HTTPS/SMB services">▸ Expand All</button>
+                  <span class="muted-sm" id="hostCountLabel">12 shown · Right-click for actions</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="hostsTable">
+                  <thead>
+                    <tr>
+                      <th class="col-fav" title="Favorite">★</th>
+                      <th data-sort="ip">IP Address</th>
+                      <th data-sort="hostname">Hostname</th>
+                      <th data-sort="latency">Ping</th>
+                      <th data-sort="mac">MAC Address</th>
+                      <th data-sort="vendor">Manufacturer</th>
+                      <th data-sort="ports">Open Ports</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hostsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="splitter" id="splitter" title="Drag to resize panes"></div>
+
+            <!-- Right: Host Inspector -->
+            <div class="panel detail-pane" id="hostDetailPane">
+              <div class="detail-header">
+                <div class="detail-title-block">
+                  <div class="detail-title-row">
+                    <h2 id="detailHostTitle">Select a host</h2>
+                    <span class="status-pill ok" id="detailStatusPill">ALIVE</span>
+                    <span class="chip" id="detailOsChip">Linux</span>
+                    <span class="chip chip-new hidden" id="detailNewChip">NEW</span>
+                  </div>
+                  <div class="detail-meta mono" id="detailMeta">—</div>
+                </div>
+                <button id="btnDetailFav" class="icon-btn fav-btn" type="button" title="Toggle Favorite">☆</button>
+              </div>
+
+              <!-- Quick Action Bar -->
+              <div class="action-bar" id="detailActionBar">
+                <button class="btn-tool" data-action="http" type="button" title="Open HTTP in browser">🌐 HTTP</button>
+                <button class="btn-tool" data-action="https" type="button" title="Open HTTPS in browser">🔒 HTTPS</button>
+                <button class="btn-tool" data-action="rdp" type="button" title="Launch Remote Desktop (mstsc)">🖥 RDP</button>
+                <button class="btn-tool" data-action="ssh" type="button" title="Launch SSH terminal">❯_ SSH</button>
+                <button class="btn-tool" data-action="smb" type="button" title="Open SMB shares in Explorer">📁 SMB</button>
+                <button class="btn-tool" data-action="wol" type="button" title="Send Wake-on-LAN magic packet">⚡ WoL</button>
+                <button class="btn-tool" data-action="portscan" type="button" title="Run deep port scan on this host">🔎 Deep Ports</button>
+                <button class="btn-tool" data-action="rescan" type="button" title="Rescan this host">↻ Rescan</button>
+                <button class="btn-tool" data-action="copy" type="button" title="Copy IP &amp; MAC">📋 Copy</button>
+              </div>
+
+              <!-- Identity Grid -->
+              <div class="info-grid" id="detailInfoGrid"></div>
+
+              <!-- Open Ports & Services -->
+              <div class="sub-panel">
+                <div class="panel-head">
+                  <span class="panel-title">Open Ports &amp; Services</span>
+                  <span class="muted-sm" id="detailPortsCount">0 open</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th>Port</th>
+                        <th>Service</th>
+                        <th>Banner / Title / TLS CN</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="detailPortsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Discovered Shares & Notes -->
+              <div class="sub-panel" id="detailSharesPanel">
+                <div class="panel-head">
+                  <span class="panel-title">Discovered SMB Shares &amp; Endpoints</span>
+                  <span class="muted-sm" id="detailSharesCount">0 items</span>
+                </div>
+                <div class="shares-list" id="detailSharesList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tiles Layout -->
+          <div id="tilesLayout" class="tiles-grid hidden"></div>
+        </section>
+
+        <!-- ==================== VIEW 2: DEEP PORT SCANNER ==================== -->
+        <section id="view-ports" class="view">
+          <div class="scan-bar panel">
+            <div class="scan-bar-row">
+              <div class="scan-field" style="flex: 1.2;">
+                <label for="psTarget">Target Host / IP</label>
+                <input id="psTarget" class="mono" type="text" value="192.168.1.10" placeholder="192.168.1.10 or hostname" spellcheck="false" />
+              </div>
+              <div class="scan-field" style="flex: 1.1;">
+                <label for="psPreset">Port Preset</label>
+                <select id="psPreset">
+                  <option value="21,22,23,25,53,80,110,135,139,143,161,389,443,445,515,631,993,995,1433,3306,3389,5432,5900,8080,8443">Common 25</option>
+                  <option value="1-1024" selected>Well-Known (1-1024)</option>
+                  <option value="80,443,3000,3306,5000,5432,6379,8000,8006,8080,8443,9000,9090,27017">Web, Admin &amp; Databases</option>
+                  <option value="53,88,135,139,389,445,464,636,3268,3389,5985,5986">Windows / Active Directory</option>
+                  <option value="1-65535">All Ports (1-65535)</option>
+                  <option value="custom">Custom Specification</option>
+                </select>
+              </div>
+              <div class="scan-field" style="flex: 1.4;">
+                <label for="psSpec">Ports</label>
+                <input id="psSpec" class="mono" type="text" value="1-1024, 3306, 5000-5001, 8080" spellcheck="false" />
+              </div>
+              <div class="scan-actions">
+                <button id="btnRunPortScan" class="btn-primary" type="button">▶ Scan Ports</button>
+                <button id="btnStopPortScan" class="btn-danger hidden" type="button">■ Stop</button>
+              </div>
+            </div>
+            <div class="scan-progress-wrap">
+              <div class="scan-progress-track">
+                <div class="scan-progress-fill" id="psProgressFill" style="width: 0%;"></div>
+              </div>
+              <span class="scan-progress-label mono" id="psProgressText">0 / 0 (0%)</span>
+            </div>
+            <div class="ps-options-row">
+              <label class="check-inline"><input id="psTcp" type="checkbox" checked /> TCP Connect</label>
+              <label class="check-inline"><input id="psUdp" type="checkbox" checked /> UDP Service Probes (DNS/SNMP/NTP/NBNS)</label>
+              <label class="check-inline"><input id="psBanner" type="checkbox" checked /> Grab Banners, HTTP Titles &amp; TLS CN</label>
+              <div class="spacer"></div>
+              <span class="muted-sm mono" id="psStatusText">Ready · 1,028 ports queued</span>
+            </div>
+          </div>
+
+          <div class="ps-split">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Open &amp; Responding Ports — <span class="mono" id="psHostLabel">192.168.1.10 (nas-synology.lan)</span></span>
+                <span class="muted-sm" id="psCountLabel">7 open ports</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Port</th>
+                      <th>Proto</th>
+                      <th>State</th>
+                      <th>Service</th>
+                      <th>Latency</th>
+                      <th>Product / Banner Summary</th>
+                    </tr>
+                  </thead>
+                  <tbody id="psResultsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel banner-pane">
+              <div class="panel-head">
+                <span class="panel-title">Banner &amp; Protocol Inspector</span>
+                <span class="chip" id="psSelectedPortChip">TCP 5001</span>
+              </div>
+              <div class="banner-body" id="psBannerBody"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: FAVORITES ==================== -->
+        <section id="view-favorites" class="view">
+          <div class="toolbar">
+            <input id="favSearch" class="search-input" type="search" placeholder="Search favorites by name, IP, MAC, group, notes..." />
+            <label>Group</label>
+            <select id="favGroupFilter">
+              <option value="ALL">All groups</option>
+              <option value="Core Network">Core Network</option>
+              <option value="Servers">Servers</option>
+              <option value="Workstations">Workstations</option>
+              <option value="Printers &amp; IoT">Printers &amp; IoT</option>
+            </select>
+            <div class="spacer"></div>
+            <button id="btnCheckFavorites" class="btn-ghost" type="button">↻ Check All Online</button>
+            <button id="btnAddFavManual" class="btn-primary-sm" type="button">+ Add Favorite</button>
+          </div>
+
+          <div class="panel" style="flex: 1;">
+            <div class="panel-head">
+              <span class="panel-title">Saved Favorite Hosts (netbat.db)</span>
+              <span class="muted-sm" id="favCountLabel">5 saved hosts</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Alias / Hostname</th>
+                    <th>IP Address</th>
+                    <th>MAC Address</th>
+                    <th>Group</th>
+                    <th>Notes</th>
+                    <th>Last Seen</th>
+                    <th>Quick Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="favTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: HISTORY & DIFF ==================== -->
+        <section id="view-history" class="view">
+          <div class="toolbar">
+            <span class="panel-title">Scan Snapshots &amp; Change Detection</span>
+            <span class="muted-sm">Compare any snapshot against the previous scan to catch rogue devices, offline hosts, MAC changes, and new open ports.</span>
+            <div class="spacer"></div>
+            <button id="btnSaveSnapshot" class="btn-primary-sm" type="button">💾 Save Current Scan Snapshot</button>
+          </div>
+
+          <div class="history-split">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Saved Snapshots</span>
+                <span class="muted-sm" id="snapCountLabel">4 snapshots</span>
+              </div>
+              <div class="snap-list" id="snapList"></div>
+            </div>
+
+            <div class="panel diff-pane">
+              <div class="panel-head">
+                <span class="panel-title" id="diffTitle">Changes in Latest Scan vs Previous</span>
+                <div class="diff-pills" id="diffSummaryPills"></div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Change</th>
+                      <th>IP Address</th>
+                      <th>Hostname / Vendor</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="diffTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4b: MTR (LIVE ROUTE MONITOR) ==================== -->
+        <section id="view-mtr" class="view">
+          <div class="toolbar">
+            <span class="panel-title">MTR · Live Route Monitor</span>
+            <span class="muted-sm">Probes every hop repeatedly and shows loss and latency over time. Routers that ignore ICMP show loss even when traffic passes through them.</span>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Route Monitor</span>
+              <span class="muted-sm" id="mtrStatus">Not running</span>
+            </div>
+            <div class="tool-body">
+              <div class="field-row">
+                <label class="field" style="flex:1;">
+                  <span>Host or IP</span>
+                  <input id="mtrTarget" class="mono" type="text" value="1.1.1.1" spellcheck="false" />
+                </label>
+                <label class="field" style="max-width:110px;">
+                  <span>Max hops</span>
+                  <select id="mtrHops">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30" selected>30</option>
+                  </select>
+                </label>
+                <label class="field" style="max-width:110px;">
+                  <span>Interval</span>
+                  <select id="mtrInterval">
+                    <option value="1000" selected>1 s</option>
+                    <option value="2000">2 s</option>
+                    <option value="5000">5 s</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-row" style="align-items:center;">
+                <button id="btnMtrStart" class="btn-primary" type="button">▶ Start</button>
+                <button id="btnMtrReset" class="btn-tool" type="button">↺ Reset</button>
+                <label class="check-inline" style="margin-left:8px;"><input id="mtrResolve" type="checkbox" checked /> Resolve IP to domain (PTR)</label>
+              </div>
+              <div class="tool-result" id="mtrResults"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4c: TCPVIEW (PORTS & CONNECTIONS) ==================== -->
+        <section id="view-tcpview" class="view">
+          <div class="toolbar">
+            <span class="panel-title">Sockets · Active Ports &amp; Connections</span>
+            <div class="tv-stats" id="tvStats">
+              <span class="chip" id="tvStatListen">0 listening</span>
+              <span class="chip" id="tvStatEstab">0 established</span>
+              <span class="chip" id="tvStatTotal">0 total</span>
+            </div>
+            <span class="spacer"></span>
+            <button id="btnTvExport" class="btn-tool" type="button" title="Export current filtered view to CSV">⬇ Export CSV</button>
+          </div>
+
+          <div class="panel tv-panel">
+            <div class="tv-controls">
+              <div class="tv-pills" id="tvFilterPills" role="group" aria-label="Quick filters">
+                <button type="button" class="tv-pill active" data-tvgroup="reset" data-tvfilter="all">All</button>
+                <span class="tv-pill-sep" aria-hidden="true"></span>
+                <button type="button" class="tv-pill" data-tvgroup="state" data-tvfilter="listen">Listening</button>
+                <button type="button" class="tv-pill" data-tvgroup="state" data-tvfilter="established">Established</button>
+                <span class="tv-pill-sep" aria-hidden="true"></span>
+                <button type="button" class="tv-pill" data-tvgroup="proto" data-tvfilter="tcp">TCP</button>
+                <button type="button" class="tv-pill" data-tvgroup="proto" data-tvfilter="udp">UDP</button>
+                <span class="tv-pill-sep" aria-hidden="true"></span>
+                <button type="button" class="tv-pill" data-tvgroup="ip" data-tvfilter="v4">IPv4</button>
+                <button type="button" class="tv-pill" data-tvgroup="ip" data-tvfilter="v6">IPv6</button>
+              </div>
+              <div class="tv-right-controls">
+                <input id="tvSearch" class="mono tv-search" type="text" placeholder="Filter port (:8080), IP, PID, or process..." spellcheck="false" />
+                <label class="check-inline" title="Show only listeners bound to 0.0.0.0 or :: (reachable from LAN)">
+                  <input id="tvExposedOnly" type="checkbox" /> Exposed only
+                </label>
+                <label class="check-inline" title="Group sockets by owning process">
+                  <input id="tvGroupByProc" type="checkbox" /> Group
+                </label>
+                <select id="tvInterval" class="tv-select" title="Auto-refresh interval">
+                  <option value="1000">1 s</option>
+                  <option value="2000" selected>2 s</option>
+                  <option value="5000">5 s</option>
+                  <option value="0">Paused</option>
+                </select>
+                <button id="btnTvRefresh" class="btn-tool" type="button" title="Refresh now">↻</button>
+              </div>
+            </div>
+
+            <div class="tv-legend">
+              <span class="tv-dot tv-dot-new"></span>New
+              <span class="tv-dot tv-dot-chg"></span>State changed
+              <span class="tv-dot tv-dot-cls"></span>Closed
+              <span class="muted-sm" id="tvGeoAttrib" title="IP geolocation data from DB-IP Lite (CC BY 4.0)">IP geolocation by DB-IP</span>
+              <span class="muted-sm" id="tvLastUpdate" style="margin-left:auto;">Waiting…</span>
+              <span class="muted-sm hidden" id="tvElevHint" title="Close Connection needs an elevated NetBat">Run NetBat as Administrator to enable Close</span>
+            </div>
+
+            <div class="tv-table-wrap">
+              <table class="data-table tv-table" id="tvTable">
+                <thead>
+                  <tr>
+                    <th class="tv-sort" data-tvsort="process">Process</th>
+                    <th class="tv-sort num" data-tvsort="pid">PID</th>
+                    <th class="tv-sort" data-tvsort="protocol">Proto</th>
+                    <th class="tv-sort" data-tvsort="localAddr">Local Address</th>
+                    <th class="tv-sort num" data-tvsort="localPort">Port</th>
+                    <th class="tv-sort" data-tvsort="remote">Remote Address</th>
+                    <th class="tv-sort" data-tvsort="state">State</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tvTbody">
+                  <tr><td colspan="8" class="muted-sm" style="text-align:center;padding:24px;">Loading active sockets…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4c: PING (LIVE ICMP LATENCY GRAPH) ==================== -->
+        <section id="view-ping" class="view">
+          <div class="toolbar">
+            <span class="panel-title">Ping · Live Latency Graph</span>
+            <span class="muted-sm">ICMP echo to one or more hosts. Timeouts are drawn in red.</span>
+            <span class="spacer"></span>
+            <button id="btnPingExport" class="btn-tool" type="button" title="Export all samples to CSV">⬇ Export CSV</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Targets</span>
+              <span class="muted-sm" id="pingStatus">Not running</span>
+            </div>
+            <div class="tool-body">
+              <div class="field-row">
+                <label class="field" style="flex:1;">
+                  <span>Host or IP</span>
+                  <input id="pingTarget" class="mono" type="text" value="1.1.1.1" spellcheck="false" />
+                </label>
+                <label class="field" style="max-width:110px;">
+                  <span>Interval</span>
+                  <select id="pingInterval">
+                    <option value="500">0.5 s</option>
+                    <option value="1000" selected>1 s</option>
+                    <option value="2000">2 s</option>
+                    <option value="5000">5 s</option>
+                  </select>
+                </label>
+                <label class="field" style="max-width:110px;">
+                  <span>Timeout</span>
+                  <select id="pingTimeout">
+                    <option value="1000" selected>1 s</option>
+                    <option value="2000">2 s</option>
+                    <option value="4000">4 s</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-row" style="align-items:center;">
+                <button id="btnPingAdd" class="btn-tool" type="button">+ Add host</button>
+                <div class="ping-chips" id="pingChips"></div>
+                <span class="spacer"></span>
+                <button id="btnPingStart" class="btn-primary" type="button">▶ Start</button>
+                <button id="btnPingClear" class="btn-tool" type="button">Clear history</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel ping-graph-panel">
+            <canvas id="pingCanvas"></canvas>
+          </div>
+
+          <div class="panel">
+            <div class="tool-body">
+              <div class="tool-result" id="pingStats"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: NETWORK TOOLS ==================== -->
+        <section id="view-tools" class="view">
+          <nav class="tools-tabs" aria-label="Tool groups">
+            <button type="button" class="tools-tab active" data-tgroup="calc">Calculators</button>
+            <button type="button" class="tools-tab" data-tgroup="local">Local Network</button>
+            <button type="button" class="tools-tab" data-tgroup="diag">Diagnostics</button>
+            <button type="button" class="tools-tab" data-tgroup="web">Web &amp; TLS</button>
+            <span class="spacer"></span>
+            <button type="button" id="btnResetToolOrder" class="btn-tool" title="Restore default card order for this tab">↺ Reset layout</button>
+          </nav>
+
+          <div class="tools-grid" data-tgroup="calc">
+            <!-- Tool 2: Subnet / CIDR Calculator -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🧮 IPv4 CIDR / Subnet Calculator</span>
+                <button id="btnCopyCidr" class="btn-ghost-sm" type="button" title="Copy CIDR notation">📋 Copy CIDR</button>
+              </div>
+              <div class="tool-body">
+                <div class="form-grid">
+                  <label class="field">
+                    <span>IP Address</span>
+                    <input id="cidrIp" class="mono" type="text" value="192.168.1.0" placeholder="e.g. 192.168.1.0" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>Mask Bits</span>
+                    <select id="cidrBits" class="mono"></select>
+                  </label>
+                  <label class="field">
+                    <span>CIDR Netmask</span>
+                    <select id="cidrMask" class="mono"></select>
+                  </label>
+                  <label class="field">
+                    <span>Wildcard Mask (ACL)</span>
+                    <input id="cidrWildcard" class="mono" type="text" readonly />
+                  </label>
+                  <label class="field">
+                    <span>Addresses per Block</span>
+                    <select id="cidrSubnets" class="mono"></select>
+                  </label>
+                  <label class="field">
+                    <span>Maximum Addresses (Hosts)</span>
+                    <select id="cidrHosts" class="mono"></select>
+                  </label>
+                </div>
+                <div class="cidr-results mono" id="cidrResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 4: IP Range <-> CIDR -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">↔ IP Range ⇄ CIDR</span>
+                <span class="chip">Offline</span>
+              </div>
+              <div class="tool-body">
+                <label class="field">
+                  <span>IP range or CIDR</span>
+                  <input id="rcInput" class="mono" type="text" value="10.0.0.5-10.0.0.200" placeholder="10.0.0.5-10.0.0.200 or 10.0.0.0/24" spellcheck="false" />
+                </label>
+                <div class="field-row">
+                  <button id="btnRcConvert" class="btn-primary" type="button">Convert</button>
+                  <button id="btnRcCopy" class="btn-ghost-sm" type="button">📋 Copy CIDRs</button>
+                </div>
+                <div class="cidr-results mono" id="rcResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 5: Subnet Splitter / VLSM -->
+            <div class="panel tool-card tool-card-wide">
+              <div class="panel-head">
+                <span class="panel-title">✂ Subnet Splitter / VLSM</span>
+                <span class="chip">Offline</span>
+              </div>
+              <div class="tool-body">
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Base network (CIDR)</span>
+                    <input id="vlsmBase" class="mono" type="text" value="192.168.10.0/24" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span>Mode</span>
+                    <select id="vlsmMode">
+                      <option value="split">Equal split</option>
+                      <option value="vlsm">VLSM (by host requirements)</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field" id="vlsmSplitPane">
+                  <span>Split into subnets of</span>
+                  <select id="vlsmNewPrefix" class="mono"></select>
+                </label>
+                <label class="field hidden" id="vlsmReqPane">
+                  <span>Requirements, one per line: name hosts</span>
+                  <textarea id="vlsmReqs" class="mono" rows="4" spellcheck="false">Sales 50
+Servers 20
+WAN 2</textarea>
+                </label>
+                <button id="btnVlsm" class="btn-primary" type="button">Calculate</button>
+                <div class="tool-result" id="vlsmResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 6: IP Format Converter -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🔢 IP Format Converter</span>
+                <span class="chip">Offline</span>
+              </div>
+              <div class="tool-body">
+                <label class="field">
+                  <span>IPv4 in any format</span>
+                  <input id="ipfInput" class="mono" type="text" value="192.168.1.10" placeholder="192.168.1.10 · 3232235786 · 0xC0A8010A · 11000000.10101000.00000001.00001010" spellcheck="false" />
+                </label>
+                <div class="cidr-results one-col mono" id="ipfResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 7: IPv6 Tools -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">6️⃣ IPv6 Tools</span>
+                <span class="chip">Offline</span>
+              </div>
+              <div class="tool-body">
+                <label class="field">
+                  <span>IPv6 address, optionally /prefix</span>
+                  <input id="v6Input" class="mono" type="text" value="2001:db8::1/64" placeholder="2001:db8::1/64" spellcheck="false" />
+                </label>
+                <div class="cidr-results one-col mono" id="v6Results"></div>
+                <label class="field">
+                  <span>Split into subnets of</span>
+                  <select id="v6NewPrefix" class="mono"></select>
+                </label>
+                <div class="tool-result mono" id="v6Subnets"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tools-grid hidden" data-tgroup="local">
+            <!-- Tool 1: Wake-on-LAN -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">⚡ Wake-on-LAN (Magic Packet)</span>
+                <span class="chip">UDP Broadcast</span>
+              </div>
+              <div class="tool-body">
+                <label class="field">
+                  <span>Pick from Favorites / Scanned</span>
+                  <select id="wolHostPicker"></select>
+                </label>
+                <label class="field">
+                  <span>Target MAC Address</span>
+                  <input id="wolMac" class="mono" type="text" value="D8:5E:D3:4A:91:C2" placeholder="AA:BB:CC:DD:EE:FF" />
+                </label>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Broadcast IP</span>
+                    <input id="wolBroadcast" class="mono" type="text" value="192.168.1.255" />
+                  </label>
+                  <label class="field" style="max-width: 110px;">
+                    <span>UDP Port</span>
+                    <select id="wolPort">
+                      <option value="9" selected>9 (Discard)</option>
+                      <option value="7">7 (Echo)</option>
+                    </select>
+                  </label>
+                </div>
+                <button id="btnSendWol" class="btn-primary" type="button">⚡ Send Magic Packet</button>
+              </div>
+            </div>
+
+            <!-- Tool 3: MAC OUI Vendor Lookup -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🏷 MAC / OUI Vendor Lookup</span>
+                <span class="chip">Offline DB</span>
+              </div>
+              <div class="tool-body">
+                <label class="field">
+                  <span>MAC Address, OUI Prefix, or Vendor Name</span>
+                  <input id="ouiInput" class="mono" type="text" placeholder="e.g. 00:11:32, Ubiquiti, Synology, Apple..." />
+                </label>
+                <div class="oui-results" id="ouiResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 8: Local Network Details -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🖧 Local Network Details</span>
+                <button id="btnNetInfo" class="btn-ghost-sm" type="button">↻ Refresh</button>
+              </div>
+              <div class="tool-body">
+                <div class="tool-result" id="netInfoResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 9: ARP Table -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">📇 ARP Table</span>
+                <button id="btnArp" class="btn-ghost-sm" type="button">↻ Refresh</button>
+              </div>
+              <div class="tool-body">
+                <label class="field">
+                  <span>Filter</span>
+                  <input id="arpFilter" class="mono" type="text" placeholder="IP, MAC, or interface" spellcheck="false" />
+                </label>
+                <div class="tool-result" id="arpResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 10: Routing Table -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🛣 Routing Table</span>
+                <button id="btnRoutes" class="btn-ghost-sm" type="button">↻ Refresh</button>
+              </div>
+              <div class="tool-body">
+                <div class="tool-result" id="routeResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 11: Wi-Fi Networks -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">📶 Wi-Fi Networks</span>
+                <button id="btnWifi" class="btn-ghost-sm" type="button">↻ Scan</button>
+              </div>
+              <div class="tool-body">
+                <div class="tool-result" id="wifiResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 12: Open Connections -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🔗 Open TCP Connections</span>
+                <button id="btnConns" class="btn-ghost-sm" type="button">↻ Refresh</button>
+              </div>
+              <div class="tool-body">
+                <div class="field-row">
+                  <label class="field" style="flex:1;">
+                    <span>Filter</span>
+                    <input id="connFilter" class="mono" type="text" placeholder="address, port, or process" spellcheck="false" />
+                  </label>
+                  <label class="field" style="max-width:150px;">
+                    <span>State</span>
+                    <select id="connState">
+                      <option value="">All states</option>
+                      <option value="ESTABLISHED">ESTABLISHED</option>
+                      <option value="LISTEN">LISTEN</option>
+                      <option value="TIME_WAIT">TIME_WAIT</option>
+                      <option value="CLOSE_WAIT">CLOSE_WAIT</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="tool-result" id="connResults"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tools-grid hidden" data-tgroup="diag">
+            <!-- Tool 13: DNS Lookup -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🌐 DNS Lookup</span>
+                <span class="chip">Windows DNS</span>
+              </div>
+              <div class="tool-body">
+                <div class="field-row">
+                  <label class="field" style="flex:1;">
+                    <span>Name or IP (for PTR)</span>
+                    <input id="dnsName" class="mono" type="text" value="example.com" spellcheck="false" />
+                  </label>
+                  <label class="field" style="max-width:110px;">
+                    <span>Type</span>
+                    <select id="dnsType">
+                      <option value="A" selected>A</option>
+                      <option value="AAAA">AAAA</option>
+                      <option value="MX">MX</option>
+                      <option value="TXT">TXT</option>
+                      <option value="NS">NS</option>
+                      <option value="CNAME">CNAME</option>
+                      <option value="PTR">PTR</option>
+                    </select>
+                  </label>
+                </div>
+                <button id="btnDns" class="btn-primary" type="button">Lookup</button>
+                <div class="tool-result" id="dnsResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 14: Traceroute -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🛰 Traceroute</span>
+                <span class="chip">ICMP</span>
+              </div>
+              <div class="tool-body">
+                <div class="field-row">
+                  <label class="field" style="flex:1;">
+                    <span>Host or IP</span>
+                    <input id="trTarget" class="mono" type="text" value="1.1.1.1" spellcheck="false" />
+                  </label>
+                  <label class="field" style="max-width:110px;">
+                    <span>Max hops</span>
+                    <select id="trHops">
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="30" selected>30</option>
+                    </select>
+                  </label>
+                </div>
+                <button id="btnTrace" class="btn-primary" type="button">Trace</button>
+                <div class="tool-result" id="trResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 15: Whois / ASN -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🪪 Whois / ASN</span>
+                <span class="chip">Internet</span>
+              </div>
+              <div class="tool-body">
+                <div class="field-row">
+                  <label class="field" style="flex:1;">
+                    <span>Domain or IP</span>
+                    <input id="whoisQuery" class="mono" type="text" value="8.8.8.8" spellcheck="false" />
+                  </label>
+                  <button id="btnWhois" class="btn-primary" type="button" style="align-self:flex-end;">Lookup</button>
+                </div>
+                <div class="tool-result" id="whoisResults"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tools-grid hidden" data-tgroup="web">
+            <!-- Tool 16: TLS Certificate -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🔐 TLS Certificate Checker</span>
+                <span class="chip">host:port</span>
+              </div>
+              <div class="tool-body">
+                <div class="field-row">
+                  <label class="field" style="flex:1;">
+                    <span>Host (optionally host:port)</span>
+                    <input id="tlsTarget" class="mono" type="text" value="example.com" spellcheck="false" />
+                  </label>
+                  <button id="btnTls" class="btn-primary" type="button" style="align-self:flex-end;">Check</button>
+                </div>
+                <div class="tool-result" id="tlsResults"></div>
+              </div>
+            </div>
+
+            <!-- Tool 17: HTTP Header Checker -->
+            <div class="panel tool-card">
+              <div class="panel-head">
+                <span class="panel-title">🧾 HTTP Header Checker</span>
+                <span class="chip">Follows redirects</span>
+              </div>
+              <div class="tool-body">
+                <div class="field-row">
+                  <label class="field" style="flex:1;">
+                    <span>URL or hostname</span>
+                    <input id="httpUrl" class="mono" type="text" value="https://example.com" spellcheck="false" />
+                  </label>
+                  <button id="btnHttp" class="btn-primary" type="button" style="align-self:flex-end;">Fetch</button>
+                </div>
+                <div class="tool-result" id="httpResults"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Status Bar -->
+        <footer class="status-bar" id="statusBar">
+          <span>Ready · Portable DB: <code>netbat.db</code></span>
+          <span class="spacer"></span>
+          <span id="statusSummary">12 alive · 42 open ports · Last scan: 2.8s</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== RIGHT-CLICK CONTEXT MENU ==================== -->
+  <div id="contextMenu" class="context-menu hidden" role="menu">
+    <button class="ctx-item" data-ctx="http" type="button">🌐 Open HTTP</button>
+    <button class="ctx-item" data-ctx="https" type="button">🔒 Open HTTPS</button>
+    <button class="ctx-item" data-ctx="rdp" type="button">🖥 Connect RDP (mstsc)</button>
+    <button class="ctx-item" data-ctx="ssh" type="button">❯_ Connect SSH</button>
+    <button class="ctx-item" data-ctx="smb" type="button">📁 Browse SMB Shares</button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" data-ctx="portscan" type="button">🔎 Deep Port Scan</button>
+    <button class="ctx-item" data-ctx="rescan" type="button">↻ Rescan Host</button>
+    <button class="ctx-item" data-ctx="wol" type="button">⚡ Wake-on-LAN</button>
+    <button class="ctx-item" data-ctx="fav" type="button">★ Toggle Favorite</button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" data-ctx="copyIp" type="button">📋 Copy IP Address</button>
+    <button class="ctx-item" data-ctx="copyMac" type="button">📋 Copy MAC Address</button>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS (tabbed) ==================== -->
+  <div id="settingsModal" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Settings</h3>
+        <button class="icon-btn modal-close" data-close="settingsModal" type="button">✕</button>
+      </div>
+      <div class="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab active" data-stab="scanning">Scanning</button>
+        <button type="button" class="settings-tab" data-stab="discovery">Ports &amp; Discovery</button>
+        <button type="button" class="settings-tab" data-stab="tools">External Tools</button>
+        <button type="button" class="settings-tab" data-stab="appearance">Appearance</button>
+        <button type="button" class="settings-tab" data-stab="database">Database</button>
+      </div>
+      <div class="modal-body">
+        <section class="stab-panel active" id="stab-scanning">
+          <div class="form-grid">
+            <label><span>Max Concurrent Threads</span><input id="setMaxThreads" type="number" value="64" min="8" max="256" /></label>
+            <label><span>ICMP Ping Timeout (ms)</span><input id="setIcmpTimeout" type="number" value="600" min="100" step="100" /></label>
+            <label><span>TCP Port Timeout (ms)</span><input id="setTcpTimeout" type="number" value="450" min="100" step="50" /></label>
+            <label><span>Ping Latency Warning (ms)</span><input id="setWarnLatency" type="number" value="40" min="1" /></label>
+          </div>
+          <div class="settings-checks">
+            <label><input id="setUseArp" type="checkbox" checked /> Use Windows ARP (SendARP) for local subnets (finds firewalled hosts)</label>
+            <label><input id="setSkipDead" type="checkbox" checked /> Skip dead/unreachable hosts by default in table</label>
+            <label><input id="setAutoSaveSnap" type="checkbox" checked /> Auto-save scan snapshot to History on completion</label>
+          </div>
+        </section>
+
+        <section class="stab-panel" id="stab-discovery">
+          <div class="settings-checks">
+            <label><input id="setResolveRdns" type="checkbox" checked /> Resolve Reverse DNS (PTR)</label>
+            <label><input id="setResolveNetbios" type="checkbox" checked /> Resolve NetBIOS Hostname &amp; Workgroup (UDP 137)</label>
+            <label><input id="setLookupOui" type="checkbox" checked /> Lookup MAC Manufacturer (embedded IEEE OUI table)</label>
+            <label><input id="setGrabBanners" type="checkbox" checked /> Grab HTTP/HTTPS page titles &amp; service banners</label>
+            <label><input id="setEnumSmb" type="checkbox" checked /> Include SMB share shortcuts when port 445 is open</label>
+          </div>
+        </section>
+
+        <section class="stab-panel" id="stab-tools">
+          <div class="form-grid single">
+            <label><span>SSH Command Template</span><input id="setSshTpl" class="mono" type="text" value="wt.exe ssh {ip}" /></label>
+            <label><span>RDP Command Template</span><input id="setRdpTpl" class="mono" type="text" value="mstsc.exe /v:{ip}" /></label>
+            <label><span>SMB Explorer Template</span><input id="setSmbTpl" class="mono" type="text" value="explorer.exe \\{ip}" /></label>
+            <label><span>Ping / Trace Terminal</span><input id="setPingTpl" class="mono" type="text" value="wt.exe ping -t {ip}" /></label>
+          </div>
+        </section>
+
+        <section class="stab-panel" id="stab-appearance">
+          <div class="form-grid">
+            <label>
+              <span>Color Mode</span>
+              <select id="settingsThemeSelect">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="system">System</option>
+              </select>
+            </label>
+            <label>
+              <span>Default Layout</span>
+              <select id="setDefaultLayout">
+                <option value="split" selected>Table + Inspector</option>
+                <option value="tiles">Tiles</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="stab-panel" id="stab-database">
+          <p id="setDbPathLine" class="path-line mono">netbat.db</p>
+          <div class="settings-checks">
+            <span class="muted-sm">Data files (<code>netbat.db</code>, <code>netbat.json</code>, <code>backups/</code>) are stored next to <code>netbat.exe</code>.</span>
+          </div>
+          <div class="form-grid">
+            <label><span>Keep Last N Scan Snapshots</span><input id="setKeepSnapshots" type="number" value="30" min="1" max="500" /></label>
+            <label><span>Auto-Backup</span><select id="setAutoBackup"><option>Off</option><option selected>Weekly</option><option>Daily</option></select></label>
+          </div>
+        </section>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" data-close="settingsModal" type="button">Cancel</button>
+        <button id="btnSaveSettings" class="btn-primary-sm" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXPORT ==================== -->
+  <div id="exportModal" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="exportTitle">Export Scan Results</h3>
+        <button class="icon-btn modal-close" data-close="exportModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label>
+            <span>Format</span>
+            <select id="exportFormat">
+              <option value="csv" selected>CSV (Excel compatible)</option>
+              <option value="json">JSON (Structured)</option>
+              <option value="xml">XML</option>
+              <option value="html">HTML Report (Standalone)</option>
+            </select>
+          </label>
+          <label>
+            <span>Scope</span>
+            <select id="exportScope">
+              <option value="alive" selected>Alive hosts only</option>
+              <option value="filtered">Currently filtered hosts</option>
+              <option value="all">All scanned targets</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings-checks">
+          <label><input id="exportIncludePorts" type="checkbox" checked /> Include open ports &amp; service banners</label>
+          <label><input id="exportIncludeShares" type="checkbox" checked /> Include discovered SMB shares</label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" data-close="exportModal" type="button">Cancel</button>
+        <button id="btnConfirmExport" class="btn-primary-sm" type="button">⬇ Download Export</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HELP ==================== -->
+  <div id="helpModal" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="helpTitle">NetBat — Help</h3>
+        <button class="icon-btn modal-close" data-close="helpModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-block">
+          <h4>Quick Start</h4>
+          <ul>
+            <li>Pick a local interface or enter any CIDR / IP range (e.g. <code>192.168.1.0/24</code>, <code>10.0.0.1-50</code>) and click <strong>▶ Scan</strong>.</li>
+            <li>Click any host row to inspect MAC/OUI vendor, open ports, HTTP titles, and SMB shares.</li>
+            <li>Right-click any host row for quick actions (HTTP/HTTPS, RDP, SSH, SMB, Wake-on-LAN, Deep Port Scan).</li>
+            <li>Use <strong>History</strong> to diff snapshots and immediately spot new or missing devices.</li>
+          </ul>
+        </div>
+        <div class="help-block">
+          <h4>Keyboard Shortcuts</h4>
+          <ul>
+            <li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> — Start scan</li>
+            <li><kbd>Esc</kbd> — Stop active scan / close modal</li>
+            <li><kbd>Ctrl</kbd> + <kbd>F</kbd> — Focus host search filter</li>
+            <li><kbd>Ctrl</kbd> + <kbd>E</kbd> — Open Export dialog</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary-sm" data-close="helpModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ABOUT (title bar) ==================== -->
+  <div id="aboutModal" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal about-modal">
+      <div class="modal-body">
+        <div class="about-who">
+          <img src="logo.png" alt="" width="96" height="96" />
+          <h2 id="aboutTitle">NetBat</h2>
+          <p>Version <span id="aboutVersion">…</span></p>
+          <p class="about-links">Author: <a href="#" id="aboutAuthor" class="about-link"></a><br />GitHub: <a href="#" id="aboutRepository" class="about-link"></a></p>
+        </div>
+        <div class="help-block" id="updates" data-name="NetBat" data-badge="openAbout"
+          data-note="NetBat waits until nothing runs and no results are on screen, so this is usually just after you open it."></div>
+      </div>
+      <div class="modal-foot">
+        <button id="aboutClose" class="btn-primary-sm" data-close="aboutModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD FAVORITE ==================== -->
+  <div id="addFavModal" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-labelledby="addFavTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="addFavTitle">Add Favorite Host</h3>
+        <button class="icon-btn modal-close" data-close="addFavModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <label><span>IP Address</span><input id="newFavIp" class="mono" type="text" placeholder="192.168.1.50" /></label>
+          <label><span>Alias / Hostname</span><input id="newFavHost" type="text" placeholder="workstation-01" /></label>
+          <label><span>MAC Address (for WoL)</span><input id="newFavMac" class="mono" type="text" placeholder="AA:BB:CC:DD:EE:FF" /></label>
+          <label>
+            <span>Group</span>
+            <select id="newFavGroup">
+              <option>Core Network</option>
+              <option>Servers</option>
+              <option selected>Workstations</option>
+              <option>Printers &amp; IoT</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid single">
+          <label><span>Notes</span><input id="newFavNotes" type="text" placeholder="Optional notes..." /></label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" data-close="addFavModal" type="button">Cancel</button>
+        <button id="btnConfirmAddFav" class="btn-primary-sm" type="button">Save Favorite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM KILL PROCESS ==================== -->
+  <div id="killProcModal" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-labelledby="killProcTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="killProcTitle">Terminate Process</h3>
+        <button class="icon-btn modal-close" data-close="killProcModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="killProcSummary" style="margin:0 0 10px 0;line-height:1.5;"></p>
+        <p class="muted-sm" style="margin:0;">This immediately ends the process and closes all of its open network connections. Any unsaved work in that application will be lost.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" data-close="killProcModal" type="button">Cancel</button>
+        <button id="btnConfirmKillProc" class="btn-danger-sm" type="button">Terminate Process</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="tools-math.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="updates.js"></script>
+</body>
+</html>

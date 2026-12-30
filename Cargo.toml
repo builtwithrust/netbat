@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = ["core", "storage", "scanner", "update"]
+default-members = ["core", "storage", "scanner", "update"]
+# Tauri keeps its own nested [workspace] so the CLI can manage frontend + Rust together.
+exclude = ["tauri-app/src-tauri"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+netbat-core = { path = "core" }
+netbat-storage = { path = "storage" }
+netbat-scanner = { path = "scanner" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+parking_lot = "0.12"
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "sync", "time", "macros", "net", "io-util"] }
+tracing = "0.1"
+rusqlite = { version = "0.41", features = ["bundled", "backup"] }
+dirs = "6"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
