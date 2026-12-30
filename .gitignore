@@ -1,0 +1,14 @@
+/target
+/tauri-app/src-tauri/target
+/tauri-app/node_modules
+/dist/*.exe
+/dist/*.db
+/dist/*.db-shm
+/dist/*.db-wal
+/dist/*.json
+/dist/backups
+/dist/portable
+/dist/installed
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c6cf0"/>
+      <stop offset="1" stop-color="#4c3bb8"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a7bf5"/>
+      <stop offset="1" stop-color="#5a48c8"/>
+    </linearGradient>
+    <g id="leftWing">
+      <path d="M445 520 C 340 420, 200 360, 40 380 C 85 450, 95 530, 70 630
+               C 140 590, 210 600, 240 670 C 290 620, 360 630, 385 700
+               C 410 660, 440 670, 465 690 Z" fill="url(#wing)"/>
+      <path d="M440 525 C 330 460, 210 430, 90 430" stroke="#a99ffb" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M300 470 L 245 660" stroke="#a99ffb" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <path d="M190 430 L 75 610" stroke="#a99ffb" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.5"/>
+    </g>
+  </defs>
+
+  <g transform="translate(0 40)">
+    <!-- sonar arcs -->
+    <g fill="none" stroke="#38bdf8" stroke-linecap="round">
+      <path d="M432 250 A 110 110 0 0 1 592 250" stroke-width="34"/>
+      <path d="M380 190 A 180 180 0 0 1 644 190" stroke-width="30" opacity="0.75"/>
+      <path d="M330 130 A 250 250 0 0 1 694 130" stroke-width="26" opacity="0.5"/>
+    </g>
+
+    <!-- wings -->
+    <use href="#leftWing"/>
+    <use href="#leftWing" transform="translate(1024 0) scale(-1 1)"/>
+
+    <!-- ears -->
+    <path d="M440 400 L 420 290 L 495 360 Z" fill="#5a48c8"/>
+    <path d="M584 400 L 604 290 L 529 360 Z" fill="#5a48c8"/>
+
+    <!-- body and head -->
+    <ellipse cx="512" cy="600" rx="100" ry="140" fill="url(#body)"/>
+    <ellipse cx="512" cy="640" rx="58" ry="85" fill="#b9b0fb"/>
+    <circle cx="512" cy="440" r="100" fill="url(#body)"/>
+
+    <!-- eyes -->
+    <circle cx="472" cy="440" r="30" fill="#fff"/>
+    <circle cx="552" cy="440" r="30" fill="#fff"/>
+    <circle cx="478" cy="446" r="16" fill="#1a1440"/>
+    <circle cx="546" cy="446" r="16" fill="#1a1440"/>
+    <!-- fangs -->
+    <path d="M492 492 L 500 516 L 508 492 Z M516 492 L 524 516 L 532 492 Z" fill="#fff"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+[package]
+name = "netbat-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SQLite persistence, portable paths, config store, and exporters for NetBat"
+
+[dependencies]
+netbat-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+anyhow.workspace = true
+parking_lot.workspace = true
+rusqlite.workspace = true
+dirs.workspace = true

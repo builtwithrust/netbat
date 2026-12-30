@@ -1,0 +1,12 @@
+# Line endings are fixed here, not by each machine's core.autocrlf.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary: offline data tables, images, icons
+*.bin binary
+*.png binary
+*.ico binary
+*.webp binary
+*.jpg binary
